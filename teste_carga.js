@@ -6,7 +6,6 @@ import papaparse from 'https://jslib.k6.io/papaparse/5.1.1/index.js';
 
 const topcnpjs_socios_csv = new SharedArray('CNPJs', function () {
     return papaparse.parse(open('./topcnpjssocios.csv'), {header: true}).data;
-
 });
 
 export const options = {
@@ -23,7 +22,7 @@ export default function () {
     const randomRow = topcnpjs_socios_csv[Math.floor(Math.random() * topcnpjs_socios_csv.length)];
     const cnpj = randomRow.cnpj;
 
-    const url = 'http://localhost:3000/socios';
+    const url ='http://localhost:3000/socios';// 'http://192.168.0.15:3000/socios';
     //console.log(cnpj)
     const payload = JSON.stringify({
         cnpj: cnpj
