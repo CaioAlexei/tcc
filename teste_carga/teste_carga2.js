@@ -3,6 +3,10 @@ import { check, sleep, group } from 'k6'
 import { SharedArray } from 'k6/data'
 import papaparse from 'https://jslib.k6.io/papaparse/5.1.1/index.js';
 
+const host_name = "172.21.167.182"
+const host_port = "3005"
+
+
 
 const topcnpjs_socios_csv = new SharedArray('CNPJs', function () {
     return papaparse.parse(open('./cnpjs_carga.csv'), {
@@ -41,29 +45,29 @@ export const options = {
             startVUs: 0,
             stages: [
                 {duration:'1m',target:50},
-                {duration:'3m',target:50},
+                {duration:'1m',target:50},
                 {duration:'1m',target:0}
             ]
         },
         empresa_join_socios: {
             executor: 'ramping-vus',
             exec:'empresas_join_socios_teste',
-            startTime:'5m',
+            startTime:'3m',
             startVUs: 0,
             stages: [
                 {duration:'1m',target:50},
-                {duration:'3m',target:50},
+                {duration:'1m',target:50},
                 {duration:'1m',target:0}
             ]
         },
         empresas_join_estabelecimentos:{
             executor: 'ramping-vus',
             exec:'empresas_join_estabelecimentos_teste',
-            startTime:'10m',
+            startTime:'6m',
             startVUs: 0,
             stages: [
                 {duration:'1m',target:50},
-                {duration:'3m',target:50},
+                {duration:'1m',target:50},
                 {duration:'1m',target:0}
             ]
 
@@ -73,11 +77,11 @@ export const options = {
         empresa_join_socios_estabelecimentos: {
             executor: 'ramping-vus',
             exec:'empresas_join_socios_estabelecimentos_teste',
-            startTime:'15m',
+            startTime:'9m',
             startVUs: 0,
             stages: [
                 {duration:'1m',target:50},
-                {duration:'3m',target:50},
+                {duration:'1m',target:50},
                 {duration:'1m',target:0}
             ]
         },
@@ -96,7 +100,7 @@ export function empresas_teste () {
         const cnpjSorteado = topcnpjs_socios_csv[randomNormal(0, topcnpjs_socios_csv.length - 1)];
         const cnpj = cnpjSorteado.cnpj_basico;
 
-        const url =`http://localhost:3005/empresas?cnpj=${cnpj}`;
+        const url =`http://${host_name}:${host_port}/empresas?cnpj=${cnpj}`;
         const res = http.get(url);
         //console.log(cnpj);
         //console.log(res.body)
@@ -121,7 +125,7 @@ export function empresas_join_socios_teste () {
         const cnpjSorteado = topcnpjs_socios_csv[randomNormal(0, topcnpjs_socios_csv.length - 1)];
         const cnpj = cnpjSorteado.cnpj_basico;
 
-        const url =`http://localhost:3005/empresas?cnpj=${cnpj}&socios=1`;
+        const url =`http://${host_name}:${host_port}/empresas?cnpj=${cnpj}&socios=1`;
         const res = http.get(url);
         //console.log(cnpj);
         //console.log(res.body)
@@ -150,7 +154,7 @@ export function empresas_join_estabelecimentos_teste () {
         const cnpjSorteado = topcnpjs_socios_csv[randomNormal(0, topcnpjs_socios_csv.length - 1)];
         const cnpj = cnpjSorteado.cnpj_basico;
 
-        const url =`http://localhost:3005/empresas?cnpj=${cnpj}&estabelecimentos=1`;
+        const url =`http://${host_name}:${host_port}/empresas?cnpj=${cnpj}&estabelecimentos=1`;
         const res = http.get(url);
         //console.log(cnpj);
         //console.log(res.body)
@@ -178,7 +182,7 @@ export function empresas_join_socios_estabelecimentos_teste () {
         const cnpjSorteado = topcnpjs_socios_csv[randomNormal(0, topcnpjs_socios_csv.length - 1)];
         const cnpj = cnpjSorteado.cnpj_basico;
 
-        const url =`http://localhost:3005/empresas?cnpj=${cnpj}&socios=1&estabelecimentos=1`;
+        const url =`http://${host_name}:${host_port}/empresas?cnpj=${cnpj}&socios=1&estabelecimentos=1`;
         const res = http.get(url);
         //console.log(cnpj);
         //console.log(res.body)
